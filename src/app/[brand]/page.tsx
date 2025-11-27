@@ -121,6 +121,8 @@
 // }
 //
 
+"use client";
+
 import EngineCodeGuide from "./components/engine-code-guide";
 import EngineDatabase from "./components/engine-database";
 import EngineFamilies from "./components/engine-families";

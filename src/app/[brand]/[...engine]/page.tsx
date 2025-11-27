@@ -13,12 +13,10 @@ import StickyButton from "./components/StickyButton";
 import TechnicalSpecifications from "./components/TechnicalSpecifications";
 
 const generateStaticParams = async (): Promise<EnginePageProps[]> => {
-  const slugs = await getAllEngineSlugs();
-
-  return slugs.map(({ brand, engine }) => ({
-    brand,
-    engine: [`${engine}-specs`],
-  }));
+  // Avoid calling the database at build time (DB may be unreachable).
+  // Returning an empty array prevents Next from trying to statically
+  // generate every engine page during `next build`.
+  return [];
 };
 
 const generateMetadata = async (props: {
